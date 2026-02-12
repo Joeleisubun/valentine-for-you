@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#ffd6e8,#fff1f7);
+  overflow-x:hidden;
+  overflow-y:auto;
+  text-align:center;
+}
+section{
+  min-height:100vh;
+  padding:40px 20px;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  animation:fadePage .8s ease;
+}
+.active{display:flex}
+
+@keyframes fadePage{
+  from{opacity:0;transform:scale(.95)}
+  to{opacity:1;transform:scale(1)}
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:48px;
+  color:#ff6fb1;
+  text-shadow:0 0 5px #ff9acb,0 0 10px #ff6fb1,0 0 20px #ff3f8e,0 0 40px #ff3f8e;
+}
+
+p{
+  max-width:520px;
+  line-height:1.7;
+}
+
+button{
+  background:#ff3f7f;
+  color:white;
+  border:none;
+  padding:12px 28px;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+  transition:.3s;
+}
+button:hover{transform:scale(1.1)}
+
+/* ===== RESPONSIVE IMAGE ===== */
+img{
+  width:80%;
+  max-width:280px;
+  height:auto;
+  border-radius:20px;
+  margin:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s;
+}
+img.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== RESPONSIVE VIDEO ===== */
+video{
+  width:85%;
+  max-width:480px;
+  height:auto;
+  border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+/* ===== KHUSUS HP ===== */
+@media (max-width:600px){
+  video{
+    width:90%;
+    max-height:55vh;
+  }
+}
+
+.fade-text{
+  opacity:0;
+  transform:translateY(20px);
+  transition:1.2s ease;
+}
+.fade-text.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  animation:confettiFall 3s linear;
+}
+@keyframes confettiFall{
+  from{transform:translateY(0) rotate(0)}
+  to{transform:translateY(100vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop preload="auto">
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<section class="active">
+  <h1 id="title"></h1>
+  <p id="askText"></p>
+  <button id="yesBtn" onclick="yesAnswer()">Iya 💖</button>
+  <button id="noBtn" onmouseover="noMove()">Tidak 🙃</button>
+</section>
+
+<section>
+  <h1>Our Memories 📸</h1>
+  <img src="1.jpg">
+  <img src="2.jpg">
+  <button onclick="next()">Lanjut 💌</button>
+</section>
+
+<section>
+  <h1>For You 💖</h1>
+  <p id="msg" class="fade-text"></p>
+  <button onclick="next()">Next 😘</button>
+</section>
+
+<section>
+  <h1>Watch This Video 🎥</h1>
+  <video id="loveVideo" controls playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <button onclick="next()">Finish ❤️</button>
+</section>
+
+<section>
+  <h1>Thank You 🤍</h1>
+  <p id="endText" class="fade-text"></p>
+</section>
+
+<script>
+// ======== EDIT DI SINI ========
+const pasangan = "Sayangku❤️";
+
+const textTitle = `Happy Valentine ${pasangan}`;
+const textAsk = `Will you be my Valentine? 💍`;
+
+const textForYou = `
+${pasangan}, Kamu bukan cuma pacarku,
+kamu adalah rumah tempat aku pulang saat dunia terasa berat.
+
+Terima kasih sudah bertahan bersamaku.
+
+Aku bangga punya kamu.
+Kalau kamu lelah, aku ada.
+Kalau kamu ragu, aku temani.
+
+I love you 🤍
+`;
+
+const textEnd = `Semoga kamu suka yaa sayang, dan semoga kamu selalu senyum hari ini, besok, dan seterusnya 😘`;
+// ============================
+
+document.getElementById("title").innerText = textTitle;
+document.getElementById("askText").innerText = textAsk;
+document.getElementById("msg").innerText = textForYou;
+document.getElementById("endText").innerText = textEnd;
+
+let sections=document.querySelectorAll("section");
+let index=0;
+let yesSize=18;
+let bgm=document.getElementById("bgm");
+let video=document.getElementById("loveVideo");
+
+function next(){
+  sections[index].classList.remove("active");
+  index++;
+  sections[index].classList.add("active");
+
+  let imgs=sections[index].querySelectorAll("img");
+  imgs.forEach((img,i)=>{
+    setTimeout(()=>img.classList.add("show"),i*300);
+  });
+
+  let texts=sections[index].querySelectorAll(".fade-text");
+  texts.forEach((t,i)=>{
+    setTimeout(()=>t.classList.add("show"),i*300);
+  });
+}
+
+function yesAnswer(){
+  bgm.volume=.4;
+  bgm.play().catch(()=>{});
+  confettiBoom();
+  next();
+}
+
+function noMove(){
+  let btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+  let yes=document.getElementById("yesBtn");
+  yesSize+=4;
+  yes.style.fontSize=yesSize+"px";
+}
+
+function hearts(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=Math.random()*3+2+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(hearts,300);
+
+function confettiBoom(){
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#ff4f9a","#ffd1dc","#fff"][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+video.onplay = () => {
+  bgm.pause();
+  video.muted = false;
+  video.defaultMuted = false;
+  video.volume =1;
+
+  if (video.requestFullscreen) {
+    video.requestFullscreen().catch(()=>{});
+  }
+};
+</script>
+
+</body>
+</html>
